@@ -81,8 +81,16 @@ def main():
         f_prime = lambda x_val: float(expr_prime.subs(x, x_val))
 
         # Parâmetros comuns
-        tol = float(input("\nDigite a tolerância (ex: 1e-6): "))
-        max_iter = int(input("Digite o número máximo de iterações: "))
+        tol = input("\nDigite a tolerância (padrão: 1e-6): ")
+        if tol == '':
+            tol = 1e-6
+        else:
+            tol = float(tol)
+        max_iter = input("Digite o número máximo de iterações: ")
+        if max_iter == '':
+            max_iter = 100
+        else:
+            max_iter = int(max_iter)
         
         # Parâmetros para métodos do intervalo
         print("\nPara Bissecção e Falsa Posição:")
