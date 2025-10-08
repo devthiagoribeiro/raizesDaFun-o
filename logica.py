@@ -1,0 +1,98 @@
+from sympy import symbols, sympify
+import time
+from bisseccao import bisseccao
+from falsaPosicao import falsa_posicao
+from newton_raphson import newton_raphson
+from secante import secante
+
+class CalculadoraRaizes:
+    def __init__(self):
+        self.f = None
+        self.f_prime = None
+        self.roots = {}
+
+    def prepare_function(self, func_str):
+        """Prepara a função e sua derivada"""
+        x = symbols('x')
+        expr = sympify(func_str)
+        expr_prime = expr.diff(x)
+        
+        self.f = lambda x_val: float(expr.subs(x, x_val))
+        self.f_prime = lambda x_val: float(expr_prime.subs(x, x_val))
+        
+        return self.f, self.f_prime
+
+    def calculate_roots(self, params):
+        """
+        Calcula as raízes usando todos os métodos
+        
+        params: dicionário com os parâmetros necessários
+        returns: lista de resultados por método
+        """
+        results = []
+        self.roots.clear()
+        
+        # Lista de métodos
+        methods = [
+            ("Bissecção", lambda: bisseccao(self.f, params['a'], params['b'], 
+                                          params['tol'], params['max_iter'])),
+            ("Falsa Posição", lambda: falsa_posicao(self.f, params['a'], params['b'], 
+                                                   params['tol'], params['max_iter'])),
+            ("Newton-Raphson", lambda: newton_raphson(self.f, self.f_prime, 
+                                                    params['x0_newton'], params['tol'], 
+                                                    params['max_iter'])),
+            ("Secante", lambda: secante(self.f, params['x0_secante'], 
+                                      params['x1_secante'], params['tol'], 
+                                      params['max_iter']))
+        ]
+        
+        # Executar métodos
+        for method_name, method_func in methods:
+            try:
+                start_time = time.perf_counter()
+                root, iterations = method_func()
+                end_time = time.perf_counter()
+                
+                exec_time = (end_time - start_time) * 1000
+                precision = abs(self.f(root))
+                
+                result = {
+                    'method': method_name,
+                    'root': f"{root:.6f}",
+                    'iterations': iterations,
+                    'time': f"{exec_time:.3f}",
+                    'precision': f"{precision:.2e}",
+                    'success': True
+                }
+                
+                self.roots[method_name] = root
+                
+            except Exception as e:
+                result = {
+                    'method': method_name,
+                    'root': "Falhou",
+                    'iterations': str(e),
+                    'time': "-",
+                    'precision': "-",
+                    'success': False
+                }
+            
+            results.append(result)
+        
+        return results
+
+    def find_interval(self, search_range=10):
+        """Encontra um intervalo [a,b] onde f(a) e f(b) têm sinais opostos"""
+        if not self.f:
+            return None
+            
+        for a in range(-search_range, search_range):
+            for b in range(a + 1, search_range + 1):
+                try:
+                    fa = self.f(a)
+                    fb = self.f(b)
+                    if fa * fb < 0:
+                        return a, b
+                except:
+                    continue
+        return None
