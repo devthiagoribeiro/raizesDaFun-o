@@ -69,13 +69,13 @@ Em um sistema mecânico amortecido, o deslocamento **y(t)** é dado por:
 Queremos determinar o instante **t** em que o deslocamento cai para **metade do valor inicial**:
 y(t) = 5
 
-**Função:**
-f(t) = 10 * e^(-0.5t) * cos(2t) - 5
+**Função (passar em função de x):**
+f(x) = 10 * e^(-0.5x) * cos(2x) - 5
 
 **Derivada:**
 f'(t) = 10 * e^(-0.5t) * [-0.5 * cos(2t) - 2 * sin(2t)]
 
-**Raiz esperada (aproximada):** t ≈ 0,35 s
+**Raiz esperada (aproximada):** t ≈ 0,44 s
 
 **Parâmetros sugeridos:**
 
@@ -93,19 +93,12 @@ f'(t) = 10 * e^(-0.5t) * [-0.5 * cos(2t) - 2 * sin(2t)]
 1. Clone o repositório:
 
    ```bash
-   git clone https://github.com/usuario/metodos-numericos-raizes.git
-   cd metodos-numericos-raizes
+   git clone https://github.com/devthiagoribeiro/raizesDaFuncao
+   cd raizesDaFuncao
    ```
 
-2. Execute um dos exemplos:
+2. Execute o código:
 
    ```bash
-   python3 comparacao_resultados.py
+   python3 gui.py
    ```
-
----
-
-## 📚 Referências
-
-* Chapra, S. C., & Canale, R. P. *Métodos Numéricos para Engenheiros*, 7ª edição.
-* Burden, R. L., & Faires, J. D. *Análise Numérica*, 10ª edição.
