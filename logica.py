@@ -1,10 +1,10 @@
 from sympy import symbols, sympify # Para manipulação simbólica
 import time # Para medir o tempo de execução
 # Importar os métodos numéricos
-from bisseccao import bisseccao 
-from falsaPosicao import falsa_posicao
-from newton_raphson import newton_raphson
-from secante import secante
+from methods.bisseccao import bisseccao 
+from methods.falsaPosicao import falsa_posicao
+from methods.newton_raphson import newton_raphson
+from methods.secante import secante
 
 # Classe principal para calcular raízes
 class CalculadoraRaizes:
