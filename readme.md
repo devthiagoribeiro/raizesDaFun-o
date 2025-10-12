@@ -97,7 +97,13 @@ f'(t) = 10 * e^(-0.5t) * [-0.5 * cos(2t) - 2 * sin(2t)]
    cd raizesDaFuncao
    ```
 
-2. Execute o código:
+2. Execute o comando abaixo para instalar as dependências:
+
+   ```bash
+   pip install flet numpy matplotlib sympy
+   ```
+
+3. Execute o código:
 
    ```bash
    python3 gui.py
